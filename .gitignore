@@ -1,0 +1,7 @@
+# node data / volumes / secrets
+data/
+geth/
+*.ipc
+*.key
+jwtsecret
+.env

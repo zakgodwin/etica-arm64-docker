@@ -1,0 +1,28 @@
+services:
+  geth:
+    build: .
+    image: etica-node:latest
+    container_name: etica-node
+    restart: unless-stopped
+    command:
+      - --etica
+      - --datadir=/data
+      - --http
+      - --http.addr=0.0.0.0
+      - --http.port=8545
+      - --http.api=eth,web3,net,txpool
+      - --http.vhosts=*
+      - --port=30303
+      # --- To solo-mine EGAZ (etchash) to your own node, uncomment and set YOUR address ---
+      # - --mine
+      # - --miner.etherbase=0xYOUR_EGAZ_ADDRESS
+      # - --miner.threads=0          # 0 = serve getWork to external GPU miners (no CPU mining)
+      - --bootnodes=enode://b0e97d2f1a37b2035a34b97f32fb31ddd93ae822b603c56b7f17cfb189631ea2ef17bfbed904f8bc564765634f2d9db0a128835178c8af9f1dde68ee6b5e2bf7@167.172.47.195:30303
+    volumes:
+      - etica-data:/data
+    ports:
+      - "127.0.0.1:8545:8545"   # RPC — localhost only by default (open to LAN only if you GPU-mine remotely)
+      - "30303:30303"           # P2P tcp
+      - "30303:30303/udp"       # P2P udp
+volumes:
+  etica-data:
